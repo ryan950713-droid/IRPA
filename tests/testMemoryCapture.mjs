@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {makeSnapshot,addSnapshot} from '../src/lib/portfolioMemory.mjs';
+const data={data:{personal:{records:[{holdDate:'2025-01-31'},{holdDate:'2025-02-28'}],strategies:{lump:{stats:{monthlyMDD:-.12,cagr:.13,sharpe:.8}}}}},requestedPersonalCE:90};
+const settings={symbols:'2317.TW, 0050.TW',baseCurrency:'TWD',maxWeightPct:'50',windowMonths:12};
+const r=makeSnapshot(data,settings,null,{lossTolerancePct:''});
+assert.equal(r.group,'0050.TW|2317.TW');assert.equal(r.status,'unverified');
+const r2=makeSnapshot(data,settings,null,{lossTolerancePct:'20'});assert.equal(r2.status,'pass');
+const once=addSnapshot([],r2,'2026-01-01T00:00:00.000Z');assert.equal(addSnapshot(once,r2).length,1);
+assert.equal(makeSnapshot({},settings,null,{}),null);
+console.log('記憶庫捕獲資料／未填限制／去重單元測試通過');

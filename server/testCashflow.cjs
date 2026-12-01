@@ -1,0 +1,16 @@
+"use strict";
+const assert=require('node:assert/strict');
+const {simulateCashflows,xirr}=require('./cashflowEngine.cjs');
+const dates=['2026-01-31','2026-02-28','2026-03-31','2026-04-30'];
+const monthlyReturns=[[0,0],[0.1,0.1],[0,0],[-0.05,-0.05]];
+const records=dates.slice(1).map((d,i)=>({holdDate:d,weights:{gmv:[.5,.5],tangency:[.5,.5],equal:[.5,.5]}}));
+const r=simulateCashflows({dates,monthlyReturns,records,budget:1200,dcaMonths:2,riskFreeRate:0});
+assert.equal(r.meta.backtestMonths,3);
+assert.equal(r.strategies.gmv.lump.curves[0].total,1200);
+assert.equal(r.strategies.gmv.dca.curves[0].total,1200);
+assert.equal(r.strategies.gmv.dca.curves[1].cash,600);
+assert.ok(Math.abs(r.strategies.gmv.lump.stats.finalWealth-1254)<1e-6);
+assert.ok(Math.abs(r.strategies.gmv.dca.stats.finalWealth-1197)<1e-6);
+assert.ok(Math.abs(xirr([{date:'2025-01-01',amount:-1000},{date:'2026-01-01',amount:1100}])-0.10007)<0.0002);
+assert.throws(()=>simulateCashflows({dates,monthlyReturns,records,budget:1200,dcaMonths:4}),/DCA/);
+console.log('PASS: DCA/Lump Sum budgets, simulated wealth, XIRR, guardrails');

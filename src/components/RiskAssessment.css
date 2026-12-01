@@ -1,0 +1,266 @@
+.risk-assessment {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px;
+  box-sizing: border-box;
+
+  background: #0b0f19;
+  color: #f8fafc;
+
+  border: 1px solid #334155;
+  border-radius: 16px;
+}
+
+
+.risk-assessment h2,
+.risk-assessment h3 {
+  color: #ffffff;
+}
+
+.risk-assessment .question-text {
+  color: #cbd5e1;
+  font-size: 16px;
+  line-height: 1.8;
+  margin-bottom: 24px;
+}
+
+
+.risk-progress {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+
+  margin-bottom: 12px;
+  color: #e2e8f0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.risk-progress-track {
+  width: 100%;
+  height: 8px;
+  margin-bottom: 32px;
+
+  background: #334155;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.risk-progress-fill {
+  height: 100%;
+  background: #3b82f6;
+  border-radius: 20px;
+  transition: width 0.2s;
+}
+
+
+.risk-options {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.risk-assessment .risk-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  width: 100%;
+  min-height: 68px;
+  padding: 18px 20px;
+
+  background: #1e293b;
+  color: #f8fafc;
+  border: 1px solid #475569;
+  border-radius: 12px;
+
+  text-align: left;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+
+.risk-assessment .risk-option:hover {
+  background: #334155;
+}
+
+/* 已選取的卡片 */
+.risk-assessment .risk-option.selected {
+  background: #172554;
+  border: 2px solid #60a5fa;
+  padding: 17px 19px;
+}
+
+.risk-assessment .option-circle {
+  color: #60a5fa;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+
+
+.risk-assessment .ce-section {
+  margin-top: 24px;
+  padding: 24px;
+
+  background: #111827;
+  border: 1px solid #334155;
+  border-radius: 14px;
+
+  color: #e2e8f0;
+}
+
+.risk-assessment .ce-section h2 {
+  margin: 24px 0;
+  color: #ffffff;
+  font-size: 30px;
+  text-align: center;
+}
+
+.risk-assessment .ce-section p {
+  color: #cbd5e1;
+  line-height: 1.7;
+}
+
+.risk-assessment .ce-section input[type="range"] {
+  display: block;
+  width: 100%;
+  margin: 20px 0;
+
+  accent-color: #60a5fa;
+  cursor: pointer;
+}
+
+
+.risk-navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.risk-assessment .confirm-button {
+  display: block;
+  width: 180px;
+  min-height: 48px;
+  margin: 16px auto;
+  padding: 12px 20px;
+
+  background: #2563eb;
+  color: #ffffff;
+  border: 1px solid #2563eb;
+  border-radius: 10px;
+
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+/* 在導覽列中的下一題按鈕 */
+.risk-navigation .confirm-button {
+  margin: 0;
+}
+
+
+.risk-assessment .confirm-button:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+
+.risk-assessment .confirm-button:disabled {
+  background: #475569;
+  border-color: #475569;
+  color: #cbd5e1;
+  cursor: not-allowed;
+}
+
+
+.risk-assessment .risk-back-button {
+  min-height: 48px;
+  padding: 12px 24px;
+
+  background: #1e293b;
+  color: #ffffff;
+  border: 1px solid #475569;
+  border-radius: 10px;
+
+  font-size: 16px;
+  cursor: pointer;
+}
+
+
+.risk-assessment .risk-back-button:hover:not(:disabled) {
+  background: #334155;
+}
+
+
+.risk-assessment .risk-back-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+
+.risk-assessment .risk-result {
+  text-align: center;
+  color: #f8fafc;
+}
+
+.risk-assessment .risk-result-card {
+  margin: 14px 0;
+  padding: 18px;
+
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+}
+
+.risk-assessment .risk-result-card p {
+  color: #cbd5e1;
+}
+
+.risk-assessment .risk-result-card h3 {
+  margin: 8px 0 0;
+  color: #93c5fd;
+  font-size: 26px;
+}
+
+.risk-assessment .risk-interpretation {
+  margin: 24px 0;
+  color: #e2e8f0;
+  font-weight: 600;
+  line-height: 1.8;
+}
+
+
+
+@media (max-width: 600px) {
+
+  .risk-assessment {
+    padding: 20px;
+  }
+
+  .risk-assessment .risk-option {
+    font-size: 14px;
+  }
+
+  .risk-navigation {
+    gap: 10px;
+  }
+
+  .risk-navigation .confirm-button,
+  .risk-navigation .risk-back-button {
+    width: 50%;
+    padding: 12px 8px;
+    font-size: 14px;
+  }
+}

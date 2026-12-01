@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {cohortsOf,rankCohort} from '../src/lib/portfolioRanking.mjs';
+const base={currency:'TWD',mode:'lump',startDate:'2021-02-28',endDate:'2026-09-30',months:68,strategy:'personal-cara-rolling',windowMonths:12};
+const rows=[{...base,group:'2317.TW|0050.TW',label:'A',status:'unverified',lossLimitPct:null,monthlyMDD:-.12,cagr:.14,sharpe:1.1},{...base,group:'2330.TW|0050.TW',label:'B',status:'unverified',lossLimitPct:null,monthlyMDD:-.20,cagr:.20,sharpe:1.4},{...base,group:'BAD',label:'bad',status:'fail',lossLimitPct:5,monthlyMDD:-.30,cagr:.25,sharpe:1.5}];
+assert.equal(cohortsOf(rows).length,0);
+const exploratory=cohortsOf(rows,true);
+assert.equal(exploratory.length,1);
+assert.equal(exploratory[0].rows.length,2);
+assert.equal(rankCohort(exploratory[0].rows).ranked.length,2);
+assert.equal(cohortsOf(rows.map(r=>({...r,status:r.group==='BAD'?'fail':'pass',lossLimitPct:r.group==='BAD'?5:25}))).length,1);
+console.log('PASS: unverified exploratory mode separated from qualified mode; fail excluded.');

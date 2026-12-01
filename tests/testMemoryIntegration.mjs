@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {makeSnapshot, addSnapshot} from '../src/lib/portfolioMemory.mjs';
+const code=fs.readFileSync(new URL('../src/components/AnalysisWorkspace.jsx',import.meta.url),'utf8');
+for(const pattern of ['onResult={handlePersonalBacktestResult}','recordPortfolioBacktest(result, sharedSettings, personalResult, suitability)','<PortfolioMemoryLibrary visible={true}'])assert.ok(code.includes(pattern),pattern);
+const response={data:{personal:{records:[{holdDate:'2021-02-28'},{holdDate:'2021-03-31'}],strategies:{lump:{stats:{monthlyMDD:-0.2,cagr:0.12,sharpe:0.7,finalWealth:120000}}}}}};
+const settings={symbols:'2317.TW, 0050.TW',baseCurrency:'TWD',windowMonths:'12',maxWeightPct:'50'};
+const a=makeSnapshot(response,settings,null,{lossTolerancePct:'25'});
+assert.ok(a);assert.equal(a.status,'pass');assert.equal(addSnapshot([],a,'2026-10-28T00:00:00Z').length,1);
+assert.equal(addSnapshot(addSnapshot([],a,'2026-10-28T00:00:00Z'),a).length,1);
+console.log('PASS: main-page integration, snapshot creation, de-duplication');

@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {assessSeries,convertBasePrice,dailyDrawdown,calculateDailyPortfolio} from '../server/dataQuality.mjs';
+const fx = new Map([['TWD',[{date:'2025-01-02',price:32}]],['JPY',[{date:'2025-01-02',price:160}]]]);
+test('USD to TWD cross conversion',()=>assert.equal(convertBasePrice(100,'USD','TWD','2025-01-03',fx),3200));
+test('JPY to TWD cross conversion',()=>assert.equal(convertBasePrice(16000,'JPY','TWD','2025-01-03',fx),3200));
+test('no future FX rates',()=>assert.throws(()=>convertBasePrice(100,'USD','TWD','2025-01-01',fx),/缺少/));
+test('reject stale FX',()=>assert.throws(()=>convertBasePrice(100,'USD','TWD','2025-01-30',fx),/過舊/));
+test('valid initial non-trading gap',()=>assert.equal(assessSeries([{date:'2025-01-02',price:100},{date:'2025-01-03',price:101}],{ticker:'A',from:'2025-01-01',to:'2025-01-03',minRows:2}).ok,true));
+test('drawdown correct from 100 to 80',()=>assert.ok(Math.abs(dailyDrawdown([{date:'2025-01-01',value:.25},{date:'2025-01-02',value:-.2}]).dailyMDD+.2)<1e-10));
+test('daily results use historical portfolio weights',()=>{const dates=['2025-01-02','2025-01-03','2025-01-06'];const a=[100,105,100].map((price,i)=>({date:dates[i],price})),b=[100,100,100].map((price,i)=>({date:dates[i],price}));const x=calculateDailyPortfolio([a,b],[{month:'2025-01',weights:[.5,.5],cash:0}]);assert.equal(x.dailyReturns.length,2);assert.ok(x.drawdown.dailyMDD<0);});

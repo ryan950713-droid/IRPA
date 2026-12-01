@@ -1,0 +1,163 @@
+{
+  "time": "2026-10-27T11:55:19.881Z",
+  "api": "http://127.0.0.1:3001",
+  "cases": [
+    {
+      "name": "Backend reachable",
+      "status": "PASS"
+    },
+    {
+      "name": "Shared research daily API",
+      "status": "PASS"
+    },
+    {
+      "name": "80 monthly return observations",
+      "status": "PASS"
+    },
+    {
+      "name": "68 out-of-sample holding months",
+      "status": "PASS"
+    },
+    {
+      "name": "Rolling record count consistent",
+      "status": "PASS"
+    },
+    {
+      "name": "Monthly chronology no-lookahead",
+      "status": "PASS"
+    },
+    {
+      "name": "DCA 12 installments kept",
+      "status": "PASS"
+    },
+    {
+      "name": "gmv lump monthly ending wealth",
+      "status": "PASS"
+    },
+    {
+      "name": "gmv lump daily MDD",
+      "status": "PASS"
+    },
+    {
+      "name": "gmv lump daily vs monthly end wealth",
+      "status": "PASS"
+    },
+    {
+      "name": "gmv dca monthly ending wealth",
+      "status": "PASS"
+    },
+    {
+      "name": "gmv dca daily MDD",
+      "status": "PASS"
+    },
+    {
+      "name": "gmv dca daily vs monthly end wealth",
+      "status": "PASS"
+    },
+    {
+      "name": "tangency lump monthly ending wealth",
+      "status": "PASS"
+    },
+    {
+      "name": "tangency lump daily MDD",
+      "status": "PASS"
+    },
+    {
+      "name": "tangency lump daily vs monthly end wealth",
+      "status": "PASS"
+    },
+    {
+      "name": "tangency dca monthly ending wealth",
+      "status": "PASS"
+    },
+    {
+      "name": "tangency dca daily MDD",
+      "status": "PASS"
+    },
+    {
+      "name": "tangency dca daily vs monthly end wealth",
+      "status": "PASS"
+    },
+    {
+      "name": "equal lump monthly ending wealth",
+      "status": "PASS"
+    },
+    {
+      "name": "equal lump daily MDD",
+      "status": "PASS"
+    },
+    {
+      "name": "equal lump daily vs monthly end wealth",
+      "status": "PASS"
+    },
+    {
+      "name": "equal dca monthly ending wealth",
+      "status": "PASS"
+    },
+    {
+      "name": "equal dca daily MDD",
+      "status": "PASS"
+    },
+    {
+      "name": "equal dca daily vs monthly end wealth",
+      "status": "PASS"
+    },
+    {
+      "name": "Personal Rolling returned",
+      "status": "PASS"
+    },
+    {
+      "name": "Personal Rolling same horizon",
+      "status": "PASS"
+    },
+    {
+      "name": "Personal lump monthly stats",
+      "status": "PASS"
+    },
+    {
+      "name": "Personal lump daily MDD",
+      "status": "PASS"
+    },
+    {
+      "name": "Personal lump daily vs monthly wealth",
+      "status": "PASS"
+    },
+    {
+      "name": "Personal dca monthly stats",
+      "status": "PASS"
+    },
+    {
+      "name": "Personal dca daily MDD",
+      "status": "PASS"
+    },
+    {
+      "name": "Personal dca daily vs monthly wealth",
+      "status": "PASS"
+    },
+    {
+      "name": "Personal weight caps and cash accounting",
+      "status": "PASS"
+    }
+  ],
+  "warnings": [],
+  "summary": {
+    "researchTopLevelKeys": [
+      "success",
+      "dailyBySym",
+      "meta"
+    ],
+    "observations": 80,
+    "backtestMonths": 68,
+    "firstHold": "2021-02-28",
+    "lastHold": "2026-09-30",
+    "dcaMonths": 12,
+    "hasPersonal": true,
+    "hasPersonalDaily": true,
+    "hasDaily": true,
+    "marketFirstMonth": "2020-01",
+    "marketLastMonth": "2026-09",
+    "passed": 34,
+    "failed": 0,
+    "warnings": 0
+  }
+}

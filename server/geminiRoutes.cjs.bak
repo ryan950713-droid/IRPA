@@ -1,0 +1,42 @@
+"use strict";
+const express = require("express");
+const router = express.Router();
+// Requires Node >=18 (native fetch). The API key is never returned to browsers.
+router.get("/status", (req, res) => {
+  const configured = Boolean(process.env.GEMINI_API_KEY?.trim());
+  res.setHeader("Cache-Control", "no-store");
+  res.json({ success: true, configured, model: process.env.GEMINI_MODEL || "gemini-2.5-flash" });
+});
+router.post("/interpret", async (req, res) => {
+  try {
+    const key = process.env.GEMINI_API_KEY;
+    if (!key) return res.status(503).json({success:false,error:"GEMINI_API_KEY 尚未在後端設定"});
+    const payload = req.body?.summary;
+    if (!payload || typeof payload !== "object" || Array.isArray(payload)) return res.status(400).json({success:false,error:"缺少 IRPA 分析摘要"});
+    // Accept only known aggregate fields; never send a full user profile or individual answers.
+    const allowed={risk:payload.risk,portfolio:payload.portfolio,backtest:payload.backtest,suitability:payload.suitability};
+    const summary=JSON.stringify(allowed);
+    if (summary.length>12000) return res.status(413).json({success:false,error:"摘要過大"});
+    const model=process.env.GEMINI_MODEL || "gemini-2.5-flash";
+    if(!/^[a-zA-Z0-9._-]+$/.test(model)) throw Error("GEMINI_MODEL 名稱不合法");
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),30000);
+    let reply;
+    try {
+      reply=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,{
+        method:"POST",signal:controller.signal,headers:{"Content-Type":"application/json","x-goog-api-key":key},
+        body:JSON.stringify({
+          systemInstruction:{parts:[{text:"你是 IRPA 研究型風險分析文字助手。只能根據提供的 JSON 解釋，不可臆測未提供的績效或保證報酬。清楚區分樣本內與樣本外、風險意願與財務承受能力、歷史回撤與未來風險。請用繁體中文分成：風險偏好、配置解讀、回測與回撤、適合度與資料缺口、重要限制。勿提供買賣指令或個人化保證。若人工覆寫 CE，註明這是情境分析。"}]},
+          contents:[{role:"user",parts:[{text:`以下為使用者主動授權的 IRPA 彙總指標，請忠實解讀：\n${summary}`}]}],
+          generationConfig:{temperature:0.25,maxOutputTokens:1300}
+        })
+      });
+    } finally {clearTimeout(timeout);}
+    const data=await reply.json().catch(()=>({}));
+    if(!reply.ok) return res.status(502).json({success:false,error:`Gemini API 錯誤 ${reply.status}：${String(data.error?.message||"請確認金鑰、模型、配額及網路").slice(0,200)}`});
+    const text=(data.candidates||[]).flatMap(c=>c.content?.parts||[]).map(p=>p.text||"").join("\n").trim();
+    if(!text) return res.status(502).json({success:false,error:"Gemini 未產生可顯示內容"});
+    res.json({success:true,report:text,model});
+  } catch(err){res.status(502).json({success:false,error:err.name==="AbortError"?"Gemini 連線逾時":err.message});}
+});
+module.exports=router;
